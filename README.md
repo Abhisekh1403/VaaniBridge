@@ -84,21 +84,25 @@ Express Server (server.ts -> src/server/audioVad.ts + src/server/pipeline.ts)
 
 ### 1. Environment Variables
 
-Copy `.env.example` to `.env` (`.env` is gitignored) and fill in your free keys:
+Copy `.env.example` to `.env` (`.env` is gitignored) and fill in at least one provider key:
 
 ```bash
 cp .env.example .env
 ```
 
+In Windows PowerShell, use `Copy-Item .env.example .env` instead. The app can start without a key, but speech translation requires `GROQ_API_KEY` or `GEMINI_API_KEY`.
+
 - `GROQ_API_KEY`: Free key from `console.groq.com/keys` (Whisper STT, `openai/gpt-oss-20b` translation, Orpheus English TTS once model terms are accepted in the Groq console).
 - `GEMINI_API_KEY`: Free key from `aistudio.google.com/apikey` (or separate `GEMINI_STT_API_KEY` / `GEMINI_TRANSLATION_API_KEY` overrides).
 
-### 2. Node.js (>= 22)
+### 2. Node.js (>= 22.12)
 
 ```bash
 npm install
 npm run dev       # http://localhost:3000
 ```
+
+If port 3000 is already in use, choose another port with `npm run dev -- --port 3001`.
 
 Production build:
 
@@ -114,7 +118,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The Dockerfile builds `dist/` in stage 1 and runs `node server.ts` on port `3000` in stage 2.
+The Dockerfile builds `dist/` in stage 1 and runs the TypeScript server through `tsx` on port `3000` in stage 2.
 
 ---
 
