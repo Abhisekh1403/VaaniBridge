@@ -1,0 +1,110 @@
+[
+  {
+    "id": "S01",
+    "category": "Standard",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Kal subah das baje meeting hai, Rahul ko bata dena.",
+    "referenceTranslation": "There is a meeting tomorrow morning at 10, please let Rahul know.",
+    "difficultyNote": "Baseline Hinglish sentence from assignment specification with proper name and time."
+  },
+  {
+    "id": "S02",
+    "category": "Standard",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Mujhe lagta hai aaj shaam ko barish hogi, isliye umbrella leke nikalna.",
+    "referenceTranslation": "I think it will rain this evening, so take an umbrella before leaving.",
+    "difficultyNote": "Everyday conversational Hinglish mixing Hindi grammar with English noun."
+  },
+  {
+    "id": "S03",
+    "category": "Numbers & Amounts",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Is mahine ka bill teen sau pachaas rupaye se badhkar do hazaar char sau rupaye ho gaya hai.",
+    "referenceTranslation": "This month's bill has increased from 350 rupees to 2,400 rupees.",
+    "difficultyNote": "Spoken Hindi compound numerals ('teen sau pachaas', 'do hazaar char sau')."
+  },
+  {
+    "id": "S04",
+    "category": "Numbers & Amounts",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Naye laptop ka budget dedh lakh rupaye tha, par discount ke baad ek lakh bees hazaar mein mil gaya.",
+    "referenceTranslation": "The budget for the new laptop was 150,000 rupees, but after the discount we got it for 120,000.",
+    "difficultyNote": "South Asian numbering ('dedh lakh' = 150,000, 'ek lakh bees hazaar' = 120,000)."
+  },
+  {
+    "id": "S05",
+    "category": "Names & Dates",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Dr. Ananya Sharma ke saath appointment pandrah March ko shaam saade paanch baje Indiranagar clinic mein hai.",
+    "referenceTranslation": "The appointment with Dr. Ananya Sharma is on March 15 at 5:30 PM at the Indiranagar clinic.",
+    "difficultyNote": "Proper names, neighborhood name, ordinal date, and 'saade paanch' (5:30)."
+  },
+  {
+    "id": "S06",
+    "category": "Code-Switched",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Backend server mein rate limit aa raha hai, please deploy karne se pehle Redis cache check kar lena.",
+    "referenceTranslation": "The backend server is hitting a rate limit; please check the Redis cache before deploying.",
+    "difficultyNote": "Dense technical English terminology embedded in Hindi syntax."
+  },
+  {
+    "id": "S07",
+    "category": "Background / Pause",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Arre haan... matlab... woh client call jo thi na... usko Friday dopahar do baje reschedule kar do.",
+    "referenceTranslation": "Oh yes, I mean that client call—please reschedule it to Friday at 2:00 PM.",
+    "difficultyNote": "Disfluencies, filler words ('arre haan', 'matlab'), and mid-sentence pauses."
+  },
+  {
+    "id": "S08",
+    "category": "Code-Switched",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Aaj traffic itna zyada tha ki office pahunchte pahunchte meri halat kharab ho gayi.",
+    "referenceTranslation": "Traffic was so heavy today that I was completely exhausted by the time I reached the office.",
+    "difficultyNote": "Idiomatic expression ('halat kharab ho gayi') that fails if translated literally."
+  },
+  {
+    "id": "S09",
+    "category": "Standard",
+    "sourceLang": "Hindi",
+    "targetLang": "English",
+    "spokenText": "Kripya apna pehchan patra aur yatra ticket suraksha jaanch ke samay taiyaar rakhein.",
+    "referenceTranslation": "Please keep your identity card and travel ticket ready during the security check.",
+    "difficultyNote": "Formal Hindi announcement register."
+  },
+  {
+    "id": "S10",
+    "category": "Long / Complex",
+    "sourceLang": "Hinglish (Hindi + English)",
+    "targetLang": "English",
+    "spokenText": "Agar aapko kal subah flight pakadni hai toh aaj raat gyarah baje tak saara packing khatam kar lena, kyunki subah paanch baje cab aayegi aur airport jaane mein ek ghanta lagega.",
+    "referenceTranslation": "If you have to catch a flight tomorrow morning, finish all your packing by 11 PM tonight because the cab will arrive at 5 AM and it takes an hour to reach the airport.",
+    "difficultyNote": "Multi-clause ~13-15 second sentence testing audio payload size and TTS generation length."
+  },
+  {
+    "id": "S11",
+    "category": "Names & Dates",
+    "sourceLang": "English",
+    "targetLang": "Hindi",
+    "spokenText": "Please send the invoice for 4,250 rupees to Priya Mehta before Friday evening.",
+    "referenceTranslation": "कृपया शुक्रवार शाम से पहले प्रिया मेहरा को 4,250 रुपये का चालान भेज दें।",
+    "difficultyNote": "Option B bonus direction (English -> Hindi) with number and proper name."
+  },
+  {
+    "id": "S12",
+    "category": "Names & Dates",
+    "sourceLang": "English",
+    "targetLang": "Spanish",
+    "spokenText": "The train to Madrid departs from platform 7 at 9:45 AM sharp.",
+    "referenceTranslation": "El tren a Madrid sale del andén 7 a las 9:45 de la mañana en punto.",
+    "difficultyNote": "Option B bonus direction (English -> Spanish) with city name, platform number, and time."
+  }
+]

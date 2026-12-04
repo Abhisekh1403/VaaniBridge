@@ -1,0 +1,6 @@
+{
+  "name": "VaaniBridge — Real-Time Speech Translation",
+  "description": "Low-latency real-time speech-to-speech translator supporting Hinglish, Hindi, and multilingual audio with honest per-stage latency telemetry.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
