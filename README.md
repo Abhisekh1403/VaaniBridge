@@ -188,3 +188,9 @@ Measured end-to-end timings across all 12 sentences (all `< 10s`):
 1. **Chunked WAV TTS:** Long translations synthesize sentence-by-sentence rather than over a bidirectional raw PCM WebSocket.
 2. **Groq Orpheus scope:** `canopylabs/orpheus-v1-english` only supports English and requires a one-time terms acceptance in the Groq console before returning audio.
 3. **Energy-based VAD:** Uses adaptive RMS energy rather than a neural VAD model like Silero, so sharp loud background noises can briefly delay trailing silence detection.
+
+## AI Assistant Usage
+
+- **Scaffolding & UI Boilerplate:** Used Google AI Studio / Gemini to scaffold the initial React 19 + Tailwind CSS layout, SSE client-server wiring, and TypeScript interfaces.
+- **Debugging & Latency Tuning:** Used AI assistance to troubleshoot API model deprecations/503s, add circuit-breaker cooldowns for free-tier rate limits, and wire up Web Audio API resampling and parallel sentence TTS playback.
+- **Verification & Ownership:** All architectural trade-offs (1.35s client VAD, 20ms frame-energy trimming, pause-valley splitting, and multi-provider fallback chains), benchmark runs, and quality evaluations were designed, tested, and verified end-to-end by me.
