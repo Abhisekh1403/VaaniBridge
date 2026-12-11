@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaaniBridge — Live English ⇄ Hindi Interpreter</title>
+  <meta name="description" content="Speak Hindi, Hinglish or English and hear the other language while you keep talking." />
+  <meta name="theme-color" content="#161B45" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23161B45'/%3E%3Cpath d='M6 28C12 10 28 10 34 28' fill='none' stroke='%23F5B841' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M6 28C12 17 28 17 34 28' fill='none' stroke='%235FE0C8' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;500;600;700&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true">
+        <path d="M2 18 C 10 2, 30 2, 38 18" fill="none" stroke="var(--haldi)" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M2 18 C 10 8, 30 8, 38 18" fill="none" stroke="var(--jal)" stroke-width="2.4" stroke-linecap="round" opacity=".85" />
+      </svg>
+      <span class="brand-name">VaaniBridge</span>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <button id="nav-live" class="tab active" type="button" aria-current="page">Interpreter</button>
+      <button id="nav-guide" class="tab" type="button">How it works</button>
+    </nav>
+    <div id="conn-pill" class="conn-pill" data-state="idle" role="status">
+      <span class="conn-dot" aria-hidden="true"></span>
+      <span id="conn-text">Checking services…</span>
+    </div>
+  </header>
+
+  <section id="alerts" class="alerts" aria-live="assertive" aria-label="Service problems"></section>
+
+  <!-- INTERPRETER -->
+  <main id="view-live" class="view view-live">
+    <section class="controls" aria-label="Voice and services">
+      <p class="direction-note">
+        Speak <span class="hi-word">Hindi or Hinglish</span> and hear <span class="en-word">English</span>.
+        Speak <span class="en-word">English</span> and hear <span class="hi-word">Hindi</span>.
+        It works out which you're using on every phrase.
+      </p>
+      <label class="lang-field voice-field">
+        <span class="field-label">Interpreter voices</span>
+        <select id="voice-sel"></select>
+      </label>
+      <div class="toggles">
+        <label class="switch" title="Hear the translation. Off: text only.">
+          <input id="speak-chk" type="checkbox" checked />
+          <span class="switch-track" aria-hidden="true"></span>
+          Speak translations
+        </label>
+        <details id="services" class="services">
+          <summary><span id="services-sum">Services</span></summary>
+          <div class="services-menu">
+            <ul id="services-list" class="services-list"></ul>
+            <button id="recheck-btn" class="ghost-btn" type="button">Check again</button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="Conversation">
+      <div class="stage-head" aria-hidden="true">
+        <span class="head-src">You</span>
+        <span class="head-gap"></span>
+        <span class="head-tgt">Interpreter</span>
+      </div>
+      <div id="convo" class="convo">
+        <div id="empty-state" class="empty-state">
+          <p class="empty-lead">Press the mic and start talking.</p>
+          <p class="empty-sub">Your words appear on the left as you say them. When you pause, the interpreter answers on the right in the other language, out loud, and keeps listening while it speaks.</p>
+        </div>
+        <ol id="rows" class="rows" aria-live="polite"></ol>
+        <div id="live-row" class="row live-row hidden" aria-hidden="true">
+          <div class="cell src"><p id="live-text" class="utt-text"></p></div>
+          <div class="knot-col"><span class="knot live-knot"></span></div>
+          <div class="cell tgt"><p class="utt-text listening-dots"><span></span><span></span><span></span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="loom" aria-label="Microphone">
+      <canvas id="loom-canvas" class="loom-canvas" aria-hidden="true"></canvas>
+      <div class="loom-side loom-left">
+        <span id="vad-state" class="vad-state">Mic off</span>
+        <span id="rec-timer" class="rec-timer">0:00</span>
+      </div>
+      <button id="rec-btn" class="mic" type="button" aria-pressed="false" aria-label="Start interpreting">
+        <span class="mic-ring" aria-hidden="true"></span>
+        <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></svg>
+      </button>
+      <div class="loom-side loom-right">
+        <form id="type-form" class="type-form" autocomplete="off">
+          <label for="type-input" class="sr-only">Type a phrase to translate</label>
+          <input id="type-input" type="text" placeholder="Or type a phrase…" disabled />
+          <button class="ghost-btn" type="submit" disabled>Send</button>
+        </form>
+        <button id="clear-btn" class="text-btn" type="button">Clear conversation</button>
+      </div>
+    </section>
+
+    <section class="readout" aria-label="Latency of the last phrase">
+      <div class="stat">
+        <span class="stat-label">Translation began after</span>
+        <span id="m-first" class="stat-val">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Translated in</span>
+        <span id="m-tr" class="stat-val">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Translator</span>
+        <span id="m-model" class="stat-val stat-model">—</span>
+      </div>
+      <div class="stat stat-hero">
+        <span class="stat-label">You stopped → voice started</span>
+        <span id="m-e2e" class="stat-val">—</span>
+        <span id="m-e2e-sub" class="stat-sub">median —</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- HOW IT WORKS -->
+  <main id="view-guide" class="view view-guide hidden">
+    <h1 class="view-title">How it works</h1>
+    <ol class="guide-steps">
+      <li>
+        <h2>Your voice travels over LiveKit</h2>
+        <p>The mic joins a private LiveKit Cloud room over WebRTC. Before anything listens, Krisp noise cancellation strips fans, traffic and keyboard noise from your audio.</p>
+      </li>
+      <li>
+        <h2>Silero hears when you start and stop</h2>
+        <p>A voice-activity model marks the start and end of each phrase. Meanwhile Deepgram nova-3 writes down what you say, in Hindi, English or a mix of both, and the words appear on the left as you speak.</p>
+      </li>
+      <li>
+        <h2>Groq translates the other way</h2>
+        <p>When you pause, the phrase goes to Groq. Hindi and Hinglish come back as English; English comes back as Hindi. The translation streams in word by word.</p>
+      </li>
+      <li>
+        <h2>Cartesia speaks Hindi, Deepgram speaks English</h2>
+        <p>Hindi translations are read by a native Cartesia Hindi voice; English ones by a Deepgram Aura voice. Speech starts as soon as the first words arrive. The interpreter keeps listening while it talks, and if you say several phrases in a row they are spoken in the order you said them.</p>
+      </li>
+    </ol>
+    <div class="guide-notes">
+      <h2>Good to know</h2>
+      <ul>
+        <li>If Cartesia fails or runs out of credit, Hindi switches to the Deepgram voice automatically: the translation is spelt in Roman letters so the English voice can read it. A notice tells you when this happens, and each phrase shows which voice spoke it.</li>
+        <li>If a service runs out of credit or hits its free limit, a red notice appears at the top saying which one and what to do. Groq switches to a second model automatically when the main one is rate-limited.</li>
+        <li>Headphones give the cleanest result. On speakers, your browser's echo cancellation keeps the interpreter from hearing itself.</li>
+        <li>Press <kbd>Space</kbd> to start or stop when you aren't typing.</li>
+      </ul>
+    </div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

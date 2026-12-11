@@ -1,0 +1,12 @@
+services:
+  vaanibridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+    restart: unless-stopped

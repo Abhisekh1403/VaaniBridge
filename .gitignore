@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+ENV/
+.tox/
+.nox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# JavaScript
+node_modules/
+dist/
+build/
+
+# Local configuration and logs
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+.env*
+!.env.example
